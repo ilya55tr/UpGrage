@@ -9,7 +9,7 @@ target/
 .classpath
 .factorypath
 .project
-.settings
+.asyncProperties
 .springBeans
 .sts4-cache
 

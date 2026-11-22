@@ -14,7 +14,7 @@ spring:
     type: redis
     cache-names: exchangeRates
     redis:
-      time-to-live: ${TTl:30m}
+      time-to-live: ${TTL:30m}
       cache-null-values: false
 
   jpa:
@@ -30,6 +30,12 @@ app:
   currency-client:
     enabled: ${APP_CURRENCY_CLIENT_ENABLED:true}
     logger-level: ${APP_CURRENCY_CLIENT_LOGGER_LEVEL:FULL}
+  async:
+    core-size: ${APP_ASYNC_CORE-SIZE:4}
+    max-size: ${APP_ASYNC_MAX-SIZE:8}
+    queue-capacity: ${APP_ASYNC_QUEUE-CAPACITY:32}
+    summary-timeout: ${APP_ASYNC_SUMMARY-TIMEOUT:5s}
+    task-timeout: ${APP_ASYNC_TASK_TIMEOUT:3s}
 
 logging:
   level:
