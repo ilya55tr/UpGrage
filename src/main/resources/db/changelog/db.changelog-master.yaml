@@ -9,3 +9,7 @@ databaseChangeLog:
       file: db/changelog/db.changelog-0.0.4-add-not-null-constraint-to-client.yaml
   - include:
       file: db/changelog/db.changelog-0.0.5-add-client_id-index-for-account.yaml
+  - include:
+      file: db/changelog/db.changelog-0.0.6-create-client-event-outbox.yaml
+  - include:
+      file: db/changelog/db.changelog-0.0.7-create-shedlock.yaml

@@ -1,4 +1,4 @@
-package by.ilyatr.msaccountreservation.service;
+package by.ilyatr.msaccountreservation.unit;
 
 import by.ilyatr.currencyclientstarter.exception.CurrencyApiClientErrorException;
 import by.ilyatr.currencyclientstarter.service.CurrencyService;
@@ -7,6 +7,8 @@ import by.ilyatr.msaccountreservation.exception.ClientSummaryOverloaded;
 import by.ilyatr.msaccountreservation.exception.ClientSummaryTimeoutException;
 import by.ilyatr.msaccountreservation.model.ClientResponse;
 import by.ilyatr.msaccountreservation.repository.AccountRepository;
+import by.ilyatr.msaccountreservation.service.ClientService;
+import by.ilyatr.msaccountreservation.service.ClientSummaryService;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.ArrayDeque;
@@ -29,7 +31,7 @@ import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
-public class ClientSummaryServiceTests {
+public class ClientSummaryServiceUnitTests {
 
   private static final UUID CLIENT_ID = UUID.randomUUID();
   private static final Duration LONG_TIMEOUT = Duration.ofSeconds(15);
