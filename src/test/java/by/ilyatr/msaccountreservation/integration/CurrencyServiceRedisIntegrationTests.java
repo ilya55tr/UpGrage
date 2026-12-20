@@ -1,4 +1,4 @@
-package by.ilyatr.msaccountreservation.service;
+package by.ilyatr.msaccountreservation.integration;
 
 import by.ilyatr.currencyclientstarter.autoconfigure.CurrencyClientAutoConfiguration;
 import by.ilyatr.currencyclientstarter.client.CurrencyFeignClient;
@@ -54,7 +54,7 @@ import org.testcontainers.utility.DockerImageName;
     SimpleMetricsExportAutoConfiguration.class
 })
 @Testcontainers
-public class CurrencyServiceRedisTests {
+public class CurrencyServiceRedisIntegrationTests {
 
   private static final String CACHE_NAME = "exchangeRates";
   private static final String USD_EUR_KEY = "exchangeRates::USD:EUR";

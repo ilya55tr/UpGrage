@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: client-events-consumer
+
+  datasource:
+    url: ${CONSUMER_DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  liquibase:
+    enabled: ${LIQUIBASE_ENABLED}
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    database-change-log-table: consumer_databasechangelog
+    database-change-log-lock-table: consumer_databasechangeloglock
+
+client-change:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    topic: ${KAFKA_CLIENT_EVENTS_TOPIC}
+    partitions: ${KAFKA_CLIENT_EVENTS_PARTITIONS}
+    dlt-topic: ${KAFKA_CLIENT_EVENTS_DLT_TOPIC}
+
+    producer:
+      acks: ${KAFKA_DLT_PRODUCER_ACKS}
+      retries: ${KAFKA_DLT_PRODUCER_RETRIES}
+
+    consumer:
+      group-id: ${KAFKA_CONSUMER_GROUP_ID}
+      key-deserializer: ${KAFKA_CONSUMER_KEY_DESERIALIZER}
+      value-deserializer: ${KAFKA_CONSUMER_VALUE_DESERIALIZER}
+      auto-offset-reset: ${KAFKA_CONSUMER_AUTO_OFFSET_RESET}
+      enable-auto-commit: ${KAFKA_CONSUMER_ENABLE_AUTO_COMMIT}
+      max-poll-records: ${KAFKA_CONSUMER_MAX_POLL_RECORDS}
+      properties:
+        max.poll.interval.ms: ${KAFKA_CONSUMER_MAX_POLL_INTERVAL_MS}
+        session.timeout.ms: ${KAFKA_CONSUMER_SESSION_TIMEOUT_MS}
+        heartbeat.interval.ms: ${KAFKA_CONSUMER_HEARTBEAT_INTERVAL_MS}
+        fetch.min.bytes: ${KAFKA_CONSUMER_FETCH_MIN_BYTES}
+        fetch.max.wait.ms: ${KAFKA_CONSUMER_FETCH_MAX_WAIT_MS}
+
+    listener:
+      ack-mode: ${KAFKA_CONSUMER_ACK_MODE}
+      concurrency: ${KAFKA_CONSUMER_CONCURRENCY}
+
+    retry:
+      interval-ms: ${KAFKA_CONSUMER_RETRY_INTERVAL_MS}
+      max-attempts: ${KAFKA_CONSUMER_RETRY_MAX_ATTEMPTS}

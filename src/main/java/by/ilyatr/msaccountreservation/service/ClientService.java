@@ -1,7 +1,9 @@
 package by.ilyatr.msaccountreservation.service;
 
 import by.ilyatr.msaccountreservation.entity.Client;
+import by.ilyatr.msaccountreservation.entity.ClientEventOutbox;
 import by.ilyatr.msaccountreservation.entity.enums.ClientStatus;
+import by.ilyatr.msaccountreservation.event.ClientEventType;
 import by.ilyatr.msaccountreservation.exception.ClientAlreadyExistsException;
 import by.ilyatr.msaccountreservation.exception.ClientHasActiveAccountsException;
 import by.ilyatr.msaccountreservation.exception.ClientNotFoundException;
@@ -11,8 +13,10 @@ import by.ilyatr.msaccountreservation.model.CreateClientRequest;
 import by.ilyatr.msaccountreservation.model.PageClientResponse;
 import by.ilyatr.msaccountreservation.model.UpdateClientRequest;
 import by.ilyatr.msaccountreservation.repository.AccountRepository;
+import by.ilyatr.msaccountreservation.repository.ClientEventOutboxRepository;
 import by.ilyatr.msaccountreservation.repository.ClientRepository;
 import by.ilyatr.msaccountreservation.repository.specification.ClientSpecification;
+import java.time.Instant;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -29,15 +33,15 @@ public class ClientService {
   private final ClientRepository clientRepository;
   private final ClientMapper clientMapper;
   private final AccountRepository accountRepository;
+  private final ClientEventOutboxRepository clientEventOutboxRepository;
 
   @Transactional
   public ClientResponse create(CreateClientRequest request) {
     if (clientRepository.existsByMdmCode(request.getMdmCode())) {
       throw new ClientAlreadyExistsException(request.getMdmCode());
     }
-    Client savedClient = clientRepository.saveAndFlush(
-        clientMapper.toClient(request)
-    );
+    Client savedClient = clientRepository.saveAndFlush(clientMapper.toClient(request));
+    saveClientEvent(savedClient.getId(), ClientEventType.CREATED);
     return clientMapper.toResponse(savedClient, hasAnyAccounts(savedClient.getId()));
   }
 
@@ -82,7 +86,9 @@ public class ClientService {
         .filter(c -> c.getStatus() != ClientStatus.DELETED)
         .orElseThrow(() -> new ClientNotFoundException(clientId));
     client = clientMapper.updateClient(request, client);
-    return clientMapper.toResponse(clientRepository.saveAndFlush(client), hasAnyAccounts(clientId));
+    Client savedClient = clientRepository.saveAndFlush(client);
+    saveClientEvent(savedClient.getId(), ClientEventType.UPDATED);
+    return clientMapper.toResponse(savedClient, hasAnyAccounts(clientId));
   }
 
   @Transactional
@@ -98,6 +104,7 @@ public class ClientService {
     }
     client.setStatus(ClientStatus.DELETED);
     clientRepository.save(client);
+    saveClientEvent(clientId, ClientEventType.DELETED);
   }
 
   @Transactional(readOnly = true)
@@ -113,6 +120,14 @@ public class ClientService {
 
   private boolean hasAnyAccounts(UUID clientId) {
     return accountRepository.existsByClientId(clientId);
+  }
+
+  private void saveClientEvent(UUID clientId, ClientEventType eventType) {
+    ClientEventOutbox event = new ClientEventOutbox();
+    event.setClientId(clientId);
+    event.setEventType(eventType);
+    event.setOccurredAt(Instant.now());
+    clientEventOutboxRepository.save(event);
   }
 
 }

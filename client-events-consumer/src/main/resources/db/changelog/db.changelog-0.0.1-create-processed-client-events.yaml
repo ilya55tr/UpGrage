@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-processed-client-events
+      author: ilya55tr
+      changes:
+        - createTable:
+            tableName: processed_client_events
+            columns:
+              - column:
+                  name: client_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: event_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: processed_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: processed_client_events
+            columnNames: client_id, event_id
+            constraintName: pk_processed_client_events
