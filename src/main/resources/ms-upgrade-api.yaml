@@ -14,6 +14,8 @@ tags:
     description: Получение сводок по клиенту
 servers:
   - url: http://localhost:8080
+security:
+  - bearerAuth: [ ]
 
 paths:
   /api/v1/clients/{clientId}/summary:
@@ -296,6 +298,11 @@ paths:
 
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
   parameters:
     ClientId:
       name: clientId
@@ -622,12 +629,3 @@ components:
           format: int32
           description: HTTP-код ошибки
           example: 409
-
-#  securitySchemes:
-#    bearerAuth:
-#      type: http
-#      scheme: bearer
-#      bearerFormat: JWT
-#
-#security:
-#  - bearerAuth: []

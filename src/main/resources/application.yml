@@ -26,6 +26,13 @@ spring:
     enabled: true
     change-log: /db/changelog/db.changelog-master.yaml
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SECURITY_JWT_ISSUER_URI:http://localhost:8180/realms/upgrade}
+          jwk-set-uri: ${SECURITY_JWT_JWK_SET_URI:http://localhost:8180/realms/upgrade/protocol/openid-connect/certs}
+
 client-change:
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}

@@ -1,0 +1,58 @@
+{
+  "realm": "upgrade",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      {
+        "name": "USER",
+        "description": "Standard API client"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Admin client with delete permissions"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ms-account-reservation-user",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "user-secret",
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "ms-account-reservation-admin",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "admin-secret",
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "standardFlowEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-ms-account-reservation-user",
+      "enabled": true,
+      "serviceAccountClientId": "ms-account-reservation-user",
+      "realmRoles": [
+        "USER"
+      ]
+    },
+    {
+      "username": "service-account-ms-account-reservation-admin",
+      "enabled": true,
+      "serviceAccountClientId": "ms-account-reservation-admin",
+      "realmRoles": [
+        "USER",
+        "ADMIN"
+      ]
+    }
+  ]
+}
